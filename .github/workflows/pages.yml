@@ -4,9 +4,6 @@ on:
   push:
     branches:
       - main
-    paths:
-      - 'Site/**'
-      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -37,8 +34,9 @@ jobs:
       - name: Upload site
         uses: actions/upload-pages-artifact@v5
         with:
-          path: Site
+          path: .
           name: github-pages-${{ github.run_attempt }}
+          include-hidden-files: true
 
       # deploy-pages reads the run's artifact list once, and that list can lag
       # behind the upload. Wait until this attempt's artifact is listed.
