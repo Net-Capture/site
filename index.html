@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://googleads.g.doubleclick.net https://*.doubleclick.net https://www.googletagservices.com https://adservice.google.com https://www.google.com https://*.google.com https://*.adtrafficquality.google https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https://api.producthunt.com https://github.com https://*.githubusercontent.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://tpc.googlesyndication.com https://*.doubleclick.net https://*.gstatic.com https://*.google.com https://*.adtrafficquality.google; connect-src 'self' https://api.github.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://*.google.com https://*.gstatic.com https://*.adtrafficquality.google https://cloudflareinsights.com https://*.cloudflareinsights.com; frame-src https://googleads.g.doubleclick.net https://*.doubleclick.net https://tpc.googlesyndication.com https://*.googlesyndication.com https://www.google.com https://*.google.com https://*.adtrafficquality.google; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Napture — Lightweight Browser for Linux, Windows &amp; macOS</title>
+
+  <link rel="canonical" href="https://napture.xyz/" />
+  <meta name="description" content="Napture is a free, open-source, lightweight browser for Linux, Windows and macOS with reader mode, containers and a built-in media downloader." />
+  <meta name="keywords" content="Napture, Napture browser, lightweight browser, lightweight browser for all platforms, open source web browser, open sourced web browser, best browser for Linux, browser for Linux, browser for Windows, browser for macOS, Chromium browser, fast browser, minimal browser">
+  <meta name="author" content="Nebuff, Asumi Hoshino">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="theme-color" content="#0d0f12">
+
+  <!-- Open Graph / Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://napture.xyz/" />
+  <meta property="og:site_name" content="Napture" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Napture — Lightweight Browser for Linux, Windows &amp; macOS" />
+  <meta property="og:description" content="A free, open-source, lightweight Chromium browser for Linux, Windows and macOS. Low memory use, reader mode, isolated containers and a built-in media downloader." />
+  <meta property="og:image" content="https://napture.xyz/assets/hero_screenshot.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1920" />
+  <meta property="og:image:height" content="1032" />
+  <meta property="og:image:alt" content="Napture browser showing its sidebar, tab bar and start page" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Napture — Lightweight Browser for Linux, Windows &amp; macOS" />
+  <meta name="twitter:description" content="A free, open-source, lightweight Chromium browser for Linux, Windows and macOS. Low memory use, reader mode, isolated containers and a built-in media downloader." />
+  <meta name="twitter:image" content="https://napture.xyz/assets/hero_screenshot.png" />
+  <meta name="twitter:image:alt" content="Napture browser showing its sidebar, tab bar and start page" />
+
+  <!-- Security and Discovery -->
+  <link rel="author" href="humans.txt">
+
+  <!-- Fonts: system sans-serif stack. No web font request is made, with or without ads consent. -->
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="96x96" href="assets/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192x192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon-512x512.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Napture",
+      "url": "https://napture.xyz/",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://napture.xyz/assets/favicon-512x512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/nebuff/Napture",
+        "https://bsky.app/profile/nebuff.bsky.social"
+      ]
+    }
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Napture",
+      "alternateName": "Napture Browser",
+      "applicationCategory": "WebBrowser",
+      "applicationSubCategory": "Web Browser",
+      "operatingSystem": "Linux, Windows, macOS",
+      "description": "Napture is a free, open-source, lightweight Chromium-based web browser for Linux, Windows and macOS. It combines a low memory footprint with reader mode, isolated containers, tab hibernation and a built-in media downloader.",
+      "url": "https://napture.xyz/",
+      "downloadUrl": "https://napture.xyz/versions.html",
+      "softwareHelp": "https://napture.xyz/versions.html",
+      "license": "https://github.com/nebuff/Napture/blob/main/LICENSE",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "screenshot": "https://napture.xyz/assets/hero_screenshot.png",
+      "featureList": [
+        "Lightweight, low memory footprint of around 450 MiB with many tabs open",
+        "Distraction-free Reader Mode",
+        "Isolated containers for cookies and logins",
+        "Built-in media downloader",
+        "Dynamic adaptive theming",
+        "Rich multimedia playback with picture-in-picture",
+        "Tab hibernation",
+        "Built-in tracker protection",
+        "Available for Linux, Windows and macOS"
+      ],
+      "sameAs": [
+        "https://github.com/nebuff/Napture",
+        "https://bsky.app/profile/nebuff.bsky.social"
+      ]
+    }
+  </script>
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Napture a lightweight browser for Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Napture is designed to stay light on memory and ships for Linux as an AppImage, Debian/Ubuntu .deb, Fedora/RHEL .rpm or tarball, on both x86-64 and ARM64. With several heavy tabs open it still uses roughly 450 MiB, leaving headroom for the rest of your desktop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the best browser for Linux?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single best browser for everyone — some people need extensions, others want the smallest possible memory footprint. Napture is a strong choice if you want a lightweight, open-source, Chromium-based browser for Linux with reader mode, isolated containers and a built-in media downloader."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Napture an open-source web browser?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Napture is released under the MIT License. The full source code is available on GitHub, where you can read it, build it, fork it or contribute."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Napture run on Windows and macOS?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Napture is available for Windows 10 and newer (64-bit and ARM64) and macOS 11 and newer (Apple silicon and Intel), as well as Linux. Pick your platform on the downloads page to get the right installer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Napture free to download?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Napture is free to download and use. There is no account, subscription or paywall — every installer is published on the Napture GitHub releases page."
+          }
+        }
+      ]
+    }
+  </script>
+  <!-- Google AdSense: inert until the visitor accepts ads; consent.js turns it on. -->
+  <script src="consent.js" defer></script>
+  <script type="text/plain" data-consent="ads" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7125180059018575"
+     crossorigin="anonymous"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header id="site-header">
+    <div class="header-container">
+      <a class="brand-link" href="./" aria-label="Napture home">
+        <div class="brand">
+          <img src="assets/logo.png" alt="Napture Logo" class="brand-logo" id="header-logo">
+          <span class="brand-title">Napture</span>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a class="nav-link github-link" href="https://github.com/nebuff/Napture" target="_blank" rel="noopener" aria-label="Napture on GitHub" title="GitHub">
+          <svg viewBox="0 0 16 16" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.42 7.42 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Showcase -->
+  <main id="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <h1 class="hero-title">Be silly on the internet.</h1>
+        <p class="hero-subtitle">Napture is built for you to be silly on the internet, Fast.</p>
+
+        <div class="download-container" id="download-panel">
+          <!-- Single download button: hands off to the download questionnaire -->
+          <a href="versions.html" class="download-btn btn-primary" id="detected-download-btn">
+            <span class="btn-main" id="detected-download-title">Download Napture</span>
+            <span class="btn-sub" id="detected-download-meta">Pick your platform on the next step</span>
+          </a>
+        </div>
+        <p class="download-count" id="download-count" hidden></p>
+      </div>
+
+      <!-- Isometric Interaction Display -->
+      <div class="hero-mockup-wrapper">
+        <div class="hero-mockup" id="browser-mockup">
+          <div class="mockup-header-accent"></div>
+          <img src="assets/hero_screenshot.png" alt="Napture browser with its sidebar, tab bar and start page" class="mockup-img" width="1920" height="1032">
+          <div class="mockup-reflection"></div>
+        </div>
+        <div class="mockup-shadow-glow"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Features -->
+  <section id="features">
+    <div class="section-container">
+      <h2 class="section-title reveal">Everything you need, nothing you don't</h2>
+      <p class="section-subtitle reveal">Napture packs the tools that make browsing faster, cleaner, and more private.</p>
+
+      <div class="features-grid">
+        <article class="feature-card reveal">
+          <div class="feature-media" style="--media-ratio: 1920 / 1033">
+            <img src="assets/feature_low_overhead.png" alt="Napture browsing Spotify while a system monitor shows a low memory footprint" class="feature-img" width="1920" height="1033" loading="lazy">
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-heading">Low Overhead</h3>
+            <p class="feature-description">Napture is built for speed and efficiency. Even with a bunch of tabs open, including heavy sites like Spotify, GitHub, and Etsy, it maintains a remarkably low memory footprint of around 450 MiB. Your system stays snappy, leaving plenty of resources for the rest of your workflow.</p>
+          </div>
+        </article>
+
+        <article class="feature-card reverse reveal">
+          <div class="feature-media" style="--media-ratio: 1920 / 1032">
+            <img src="assets/feature_reader_mode.png" alt="Napture reader mode showing a clean article layout" class="feature-img" width="1920" height="1032" loading="lazy">
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-heading">Distraction-Free Reader Mode</h3>
+            <p class="feature-description">Strip away ads, sidebars, and clutter with one click. Reader Mode reformats articles into a clean, comfortable layout with adjustable text size, perfect for long reads.</p>
+          </div>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-media is-portrait" style="--media-ratio: 254 / 275">
+            <img src="assets/feature_multimedia.png" alt="Napture multimedia player with playback controls" class="feature-img" width="254" height="275" loading="lazy">
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-heading">Rich Multimedia Playback</h3>
+            <p class="feature-description">Video and audio just work. Napture supports modern codecs and streaming out of the box, with full playback controls and picture-in-picture.</p>
+          </div>
+        </article>
+
+        <article class="feature-card reverse reveal">
+          <div class="feature-media" style="--media-ratio: 1920 / 1031">
+            <img src="assets/feature_theming.png" alt="Napture tinting its whole interface to match the colors of Spotify" class="feature-img" width="1920" height="1031" loading="lazy">
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-heading">Dynamic, Adaptive Theming</h3>
+            <p class="feature-description">The browser adapts to your content. Napture can pull colors from the page you're viewing, like the album art on Spotify, and tint the entire interface to match, for a seamless, immersive look.</p>
+          </div>
+        </article>
+
+        <article class="feature-card reveal">
+          <div class="feature-media" style="--media-ratio: 510 / 323">
+            <img src="assets/feature_containers.png" alt="Napture new container tab menu with work, personal and shopping containers" class="feature-img" width="510" height="323" loading="lazy">
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-heading">Isolated Containers</h3>
+            <p class="feature-description">Keep parts of your browsing life separate. Containers isolate cookies, logins, and site data, so work, personal, and shopping tabs never mix, and trackers can't follow you between them.</p>
+          </div>
+        </article>
+
+        <article class="feature-card reverse reveal">
+          <div class="feature-media" style="--media-ratio: 1530 / 661">
+            <img src="assets/feature_media_downloader.png" alt="Napture media downloader menu on a YouTube video" class="feature-img" width="1530" height="661" loading="lazy">
+          </div>
+          <div class="feature-content">
+            <h3 class="feature-heading">Built-In Media Downloader</h3>
+            <p class="feature-description">Save media straight from the page. Napture can grab videos and audio from supported sites with a single click, so you can keep the content you care about.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Platform overview (SEO + internal links to the download questionnaire) -->
+  <section id="platforms">
+    <div class="section-container">
+      <h2 class="section-title reveal">A lightweight browser for all platforms</h2>
+      <p class="section-subtitle reveal">Napture is a free, open-source web browser for Linux, Windows and macOS — the same fast, low-overhead Chromium experience on every desktop.</p>
+
+      <div class="platform-grid">
+        <a class="platform-card reveal" href="versions.html">
+          <span class="platform-kicker">Linux</span>
+          <h3 class="platform-heading">Napture for Linux</h3>
+          <p class="platform-copy">Install with AppImage, .deb, .rpm or a tarball. Runs on x86-64 and ARM64 desktops, on any modern distribution.</p>
+          <span class="platform-link">Download for Linux &rarr;</span>
+        </a>
+
+        <a class="platform-card reveal" href="versions.html">
+          <span class="platform-kicker">Windows</span>
+          <h3 class="platform-heading">Napture for Windows</h3>
+          <p class="platform-copy">Grab the installer or a portable .exe for 64-bit and ARM64 PCs running Windows 10 and newer.</p>
+          <span class="platform-link">Download for Windows &rarr;</span>
+        </a>
+
+        <a class="platform-card reveal" href="versions.html">
+          <span class="platform-kicker">macOS</span>
+          <h3 class="platform-heading">Napture for macOS</h3>
+          <p class="platform-copy">Download the disk image or ZIP for Apple silicon (M1 and newer) and Intel Macs running macOS 11 and newer.</p>
+          <span class="platform-link">Download for macOS &rarr;</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (also emitted as FAQPage structured data) -->
+  <section id="faq">
+    <div class="section-container">
+      <h2 class="section-title reveal">Frequently asked questions</h2>
+      <p class="section-subtitle reveal">Platform support, licensing and what keeps Napture light.</p>
+
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary class="faq-question">Is Napture a lightweight browser for Linux?</summary>
+          <p class="faq-answer">Yes. Napture is designed to stay light on memory and ships for Linux as an AppImage, Debian/Ubuntu .deb, Fedora/RHEL .rpm or tarball, on both x86-64 and ARM64. With several heavy tabs open it still uses roughly 450 MiB, leaving headroom for the rest of your desktop.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary class="faq-question">What is the best browser for Linux?</summary>
+          <p class="faq-answer">There is no single best browser for everyone — some people need extensions, others want the smallest possible memory footprint. Napture is a strong choice if you want a lightweight, open-source, Chromium-based browser for Linux with reader mode, isolated containers and a built-in media downloader.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary class="faq-question">Is Napture an open-source web browser?</summary>
+          <p class="faq-answer">Yes. Napture is released under the MIT License. The full source code is available on <a href="https://github.com/nebuff/Napture" target="_blank" rel="noopener">GitHub</a>, where you can read it, build it, fork it or contribute.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary class="faq-question">Does Napture run on Windows and macOS?</summary>
+          <p class="faq-answer">Yes. Napture is available for Windows 10 and newer (64-bit and ARM64) and macOS 11 and newer (Apple silicon and Intel), as well as Linux. Pick your platform on the <a href="versions.html">downloads page</a> to get the right installer.</p>
+        </details>
+
+        <details class="faq-item reveal">
+          <summary class="faq-question">Is Napture free to download?</summary>
+          <p class="faq-answer">Yes. Napture is free to download and use. There is no account, subscription or paywall — every installer is published on the Napture GitHub releases page.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Latest Release -->
+  <section id="latest-release">
+    <div class="section-container">
+      <h2 class="section-title reveal">Your adventure online awaits.</h2>
+      <p class="section-subtitle reveal" id="latest-release-summary">Loading the latest release from GitHub...</p>
+      <div class="latest-release-actions reveal">
+        <a class="download-btn btn-primary" id="latest-release-download" href="versions.html">
+          <span class="btn-main" id="latest-release-download-title">Download Napture</span>
+          <span class="btn-sub" id="latest-release-download-meta">Choose your platform</span>
+        </a>
+        <a class="other-download-btn" id="latest-release-notes" href="releases.html">Release notes</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer id="site-footer">
+    <div class="footer-inner">
+      <div class="footer-content reveal">
+        <div class="footer-col footer-col-brand">
+          <a class="footer-brand" href="https://napture.xyz/" aria-label="Napture home">
+            <img src="assets/logo.png" alt="Napture Logo" class="footer-logo" width="26" height="26">
+            <span class="brand-title">Napture</span>
+          </a>
+          <p class="footer-desc">Napture is built for you to be silly on the internet, Fast.</p>
+          <p class="copyright">&copy; 2026 Nebuff, Asumi Hoshino. All Rights Reserved.</p>
+          <div class="footer-product-hunt">
+            <a href="https://www.producthunt.com/products/napture?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-napture" target="_blank" rel="noopener noreferrer"><img alt="Napture - Lightweight Browser for Linux, Windows &amp; macOS | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1358347&amp;theme=dark&amp;t=1797121867903"></a>
+          </div>
+        </div>
+        <nav class="footer-col footer-col-links" aria-label="Nebuff">
+          <a href="https://nebuff.xyz/">Nebuff's Site</a>
+          <a href="https://bsky.app/profile/nebuff.bsky.social" target="_blank" rel="noopener">@nebuff.bsky.social</a>
+          <a href="https://en.pronouns.page/@nebuff" target="_blank" rel="noopener">Pronouns page</a>
+          <a href="https://github.com/nebuff" target="_blank" rel="noopener">Nebuff's GitHub</a>
+        </nav>
+        <nav class="footer-col footer-col-links" aria-label="Napture">
+          <a href="https://napture.xyz/versions.html">Download Napture</a>
+          <a href="https://napture.xyz/releases.html">Release notes</a>
+          <a href="https://report.napture.xyz/">Report an issue</a>
+          <a href="https://github.com/nebuff/Napture" target="_blank" rel="noopener">Napture Source Code</a>
+          <a href="https://github.com/nebuff/Napture/blob/main/LICENSE" target="_blank" rel="noopener">License</a>
+          <a href="https://sync.napture.xyz/">Napture Sync</a>
+          <a href="https://sync.napture.xyz/privacy">Sync Privacy Policy</a>
+          <a href="https://napture.xyz/legal.html">Privacy Policy</a>
+          <button type="button" class="footer-consent-link" data-consent-settings>Cookie settings</button>
+        </nav>
+      </div>
+      <div class="footer-wordmark reveal" aria-hidden="true">Napture</div>
+    </div>
+  </footer>
+
+  <script src="vendor/marked.min.js"></script>
+  <script src="sanitize.js"></script>
+  <script src="site.js?v=20261211"></script>
+  <script src="app.js?v=20261211"></script>
+</body>
+</html>
