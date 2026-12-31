@@ -14,7 +14,7 @@
 - [Downloads](https://napture.xyz/versions.html): Every installer in the latest release, by platform and install type.
 - [Releases](https://napture.xyz/releases.html): All versions, release notes and downloads.
 - [Privacy Policy](https://napture.xyz/legal.html): How Napture handles your data.
-- [Source](https://github.com/nebuff/Napture): The Napture repository on GitHub (MIT License).
+- [Source](https://github.com/Net-Capture/browser): The Napture repository on GitHub (MIT License).
 
 ## Licensing
 

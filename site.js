@@ -6,7 +6,7 @@
   // Only used to switch on the scroll-in motion; without JS everything stays visible.
   document.documentElement.classList.add('js');
 
-  const REPO = 'nebuff/Napture';
+  const REPO = 'Net-Capture/browser';
   const REPO_URL = `https://github.com/${REPO}`;
   const RELEASES_URL = `${REPO_URL}/releases`;
   const API_RELEASES = `https://api.github.com/repos/${REPO}/releases?per_page=100`;
