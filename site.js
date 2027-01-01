@@ -149,27 +149,34 @@
     return 'linux';
   }
 
-  function detectArch(os) {
-    const userAgent = (navigator.userAgent || '').toLowerCase();
-    const platform = (navigator.platform || '').toLowerCase();
-    const oscpu = (navigator.oscpu || '').toLowerCase();
+  // Returns an architecture only when the browser exposes a clear signal.
+  // An unknown architecture must not get a Recommended badge.
+  function detectArchConfident() {
+    const signals = `${navigator.userAgent || ''} ${navigator.platform || ''} ${navigator.oscpu || ''}`.toLowerCase();
+    if (/arm64|aarch64|armv[78]|lean-arm|apple silicon|\barm\b/.test(signals)) return 'arm';
+    if (/x86_64|amd64|win64|wow64|x64|i[3-6]86/.test(signals)) return 'x86';
+    return null;
+  }
 
-    if (/arm64|aarch64|armv7|armv8|apple silicon/.test(userAgent) || /arm64|aarch64/.test(platform) || /arm64|aarch64/.test(oscpu)) {
-      return 'arm';
-    }
-    if (os === 'mac') {
-      return /intel|x86/.test(`${userAgent} ${platform}`) ? 'x86' : 'arm';
-    }
-    return 'x86';
+  function detectArch(os) {
+    return detectArchConfident() || (os === 'mac' ? 'arm' : 'x86');
+  }
+
+  // Linux browsers rarely expose the distribution. Only match explicit names.
+  function detectLinuxFormat() {
+    const environment = `${navigator.userAgent || ''} ${navigator.platform || ''} ${navigator.oscpu || ''}`.toLowerCase();
+    if (/\b(fedora|rhel|red hat|redhat|centos|rocky|almalinux)\b/.test(environment)) return 'rpm';
+    if (/\b(ubuntu|debian|linux mint|mint|pop!_os|pop_os|elementary|zorin|kali)\b/.test(environment)) return 'deb';
+    return null;
   }
 
   function preferredFormats(os) {
     if (os === 'win') return ['setup', 'portable'];
     if (os === 'mac') return ['dmg', 'zip'];
 
-    const environment = `${navigator.userAgent || ''} ${navigator.platform || ''}`.toLowerCase();
-    if (/fedora|rhel|centos|red ?hat/.test(environment)) return ['rpm', 'appimage', 'deb', 'tar.gz'];
-    if (/ubuntu|debian|mint|pop!?_os/.test(environment)) return ['deb', 'appimage', 'rpm', 'tar.gz'];
+    const linuxFormat = detectLinuxFormat();
+    if (linuxFormat === 'rpm') return ['rpm', 'appimage', 'deb', 'tar.gz'];
+    if (linuxFormat === 'deb') return ['deb', 'appimage', 'rpm', 'tar.gz'];
     return ['appimage', 'deb', 'rpm', 'tar.gz'];
   }
 
@@ -632,6 +639,8 @@
     releaseDownloads,
     detectOS,
     detectArch,
+    detectArchConfident,
+    detectLinuxFormat,
     preferredFormats,
     pickAsset,
     tagVersion,

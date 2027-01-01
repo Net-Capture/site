@@ -177,8 +177,20 @@
                 <span class="btn-main">Download Napture</span>
                 <span class="btn-sub">Latest release on GitHub</span>
               </a>
-              <div class="download-result-foot">
+              <div class="download-result-foot" id="download-result-foot">
                 <span id="download-result-checksum"></span>
+                <button class="repo-install-link" id="repo-install-toggle" type="button" hidden></button>
+              </div>
+              <div class="download-repo" id="download-repo" hidden>
+                <p class="repo-command-label" id="repo-command-label"></p>
+                <pre class="repo-command"><code id="repo-stable-command"></code></pre>
+                <div class="download-beta repo-beta" id="download-repo-beta" hidden>
+                  <div class="download-beta-info">
+                    <p class="download-beta-title">Latest beta <span id="download-repo-beta-version"></span></p>
+                    <p class="download-beta-note">This is marked as not stable, Crashes may happen.</p>
+                  </div>
+                  <pre class="repo-command repo-beta-command"><code id="repo-beta-command"></code></pre>
+                </div>
               </div>
               <div class="download-beta" id="download-beta" hidden>
                 <div class="download-beta-info">
@@ -337,9 +349,10 @@
           { format: 'zip', label: 'ZIP archive (.zip)', hint: 'Unzip it and run Napture from the folder.' }
         ],
         linux: [
-          { format: 'appimage', label: 'AppImage', hint: 'A single file that runs on any distro.', recommended: true },
+          { format: 'appimage', label: 'AppImage', hint: 'A single file that runs on any distro.' },
           { format: 'deb', label: 'Debian / Ubuntu (.deb)', hint: 'Install with apt-based package managers.' },
           { format: 'rpm', label: 'Fedora / RHEL (.rpm)', hint: 'Install on RPM-based distributions.' },
+          { format: 'flatpak', label: 'Flatpak', hint: 'Install from the Napture Flatpak repository.' },
           { format: 'tar.gz', label: 'Tarball (.tar.gz)', hint: 'Unpack and run it manually.' }
         ]
       };
@@ -364,11 +377,52 @@
         pacman: 'Arch package'
       };
 
-      const state = { os: null, arch: null, format: null };
+      const REPO_CONFIG = {
+        deb: {
+          manager: 'APT',
+          label: 'Install from the APT repository',
+          toggle: 'Install with APT repo instead',
+          back: 'Download .deb file instead',
+          stable: 'curl -fsSL https://apt.napture.xyz/napture-archive-keyring.gpg | sudo tee /usr/share/keyrings/napture-archive-keyring.gpg >/dev/null\necho "deb [signed-by=/usr/share/keyrings/napture-archive-keyring.gpg] https://apt.napture.xyz/repo stable main" | sudo tee /etc/apt/sources.list.d/napture.list\nsudo apt update\nsudo apt install napture',
+          beta: 'curl -fsSL https://apt.napture.xyz/napture-archive-keyring.gpg | sudo tee /usr/share/keyrings/napture-archive-keyring.gpg >/dev/null\necho "deb [signed-by=/usr/share/keyrings/napture-archive-keyring.gpg] https://apt.napture.xyz/repo beta main" | sudo tee /etc/apt/sources.list.d/napture.list\nsudo apt update\nsudo apt install napture'
+        },
+        rpm: {
+          manager: 'DNF',
+          label: 'Install from the DNF repository',
+          toggle: 'Install with DNF repo instead',
+          back: 'Download .rpm file instead',
+          stable: 'sudo curl -fsSL https://dnf.napture.xyz/RPM-GPG-KEY-napture -o /etc/pki/rpm-gpg/RPM-GPG-KEY-napture\nsudo curl -fsSL https://dnf.napture.xyz/napture.repo -o /etc/yum.repos.d/napture.repo\nsudo dnf install napture',
+          beta: 'sudo curl -fsSL https://dnf.napture.xyz/RPM-GPG-KEY-napture -o /etc/pki/rpm-gpg/RPM-GPG-KEY-napture\nsudo curl -fsSL https://dnf.napture.xyz/napture.repo -o /etc/yum.repos.d/napture.repo\nsudo sed -i \'s|/repo/stable/|/repo/beta/|\' /etc/yum.repos.d/napture.repo\nsudo dnf install napture'
+        },
+        flatpak: {
+          manager: 'Flatpak',
+          label: 'Install from the Flatpak repository',
+          stable: 'flatpak remote-add --if-not-exists napture https://flatpak.napture.xyz/napture.flatpakrepo\nflatpak install napture xyz.napture.Napture',
+          beta: 'flatpak remote-add --if-not-exists napture https://flatpak.napture.xyz/napture.flatpakrepo\nflatpak uninstall xyz.napture.Napture//stable\nflatpak install napture xyz.napture.Napture//beta'
+        }
+      };
+
+      const state = { os: null, arch: null, format: null, repoMode: false };
       let releases = [];
       let release = null;
       let betaRelease = null;
       let assets = [];
+      let deviceArch = null;
+
+      async function detectDeviceArch() {
+        try {
+          const uaData = navigator.userAgentData;
+          if (uaData && typeof uaData.getHighEntropyValues === 'function') {
+            const values = await uaData.getHighEntropyValues(['architecture']);
+            const architecture = String(values && values.architecture || '').toLowerCase();
+            if (architecture === 'arm') return 'arm';
+            if (architecture === 'x86') return 'x86';
+          }
+        } catch (error) {
+          // The browser did not expose an architecture hint.
+        }
+        return Site.detectArchConfident();
+      }
 
       function findAsset(os, arch, format) {
         return assets.find(asset =>
@@ -383,10 +437,20 @@
       }
 
       function recommendedArch(os) {
-        const detected = Site.detectArch(os);
-        if (findAsset(os, detected)) return detected;
-        const first = assets.find(asset => asset.platform === os);
-        return first ? first.arch : detected;
+        if (!deviceArch) return '';
+        return findAsset(os, deviceArch) ? deviceArch : '';
+      }
+
+      function optionAvailable(os, arch, format) {
+        if (format === 'flatpak') return os === 'linux' && hasPlatform('linux');
+        return !!findAsset(os, arch, format);
+      }
+
+      function recommendedFormat(os) {
+        if (os === 'win') return 'setup';
+        if (os === 'mac') return 'dmg';
+        if (os === 'linux') return Site.detectLinuxFormat();
+        return null;
       }
 
       function osLabel(os) {
@@ -452,6 +516,7 @@
               state.os = option.os;
               state.arch = null;
               state.format = null;
+              state.repoMode = false;
               renderWizard();
             }
           }));
@@ -474,6 +539,7 @@
             onSelect: () => {
               state.arch = option.arch;
               state.format = null;
+              state.repoMode = false;
               renderWizard();
             }
           }));
@@ -485,20 +551,20 @@
         installOptions.replaceChildren();
 
         const options = INSTALL_OPTIONS[state.os] || [];
-        const available = options.filter(option => findAsset(state.os, state.arch, option.format));
-        const pool = available.length > 0 ? available : options;
-        const hasBuild = assets.some(asset => asset.platform === state.os && asset.arch === state.arch);
+        const recommended = recommendedFormat(state.os);
 
-        pool.forEach(option => {
-          const asset = findAsset(state.os, state.arch, option.format);
+        options.forEach(option => {
+          const available = optionAvailable(state.os, state.arch, option.format);
+          const recommendedHere = available && option.format === recommended && !!findAsset(state.os, state.arch, option.format);
           installOptions.appendChild(optionButton({
             label: option.label,
             hint: option.hint,
-            tag: option.recommended && available.length > 0 ? 'Recommended' : (hasBuild && !asset ? 'Unavailable' : ''),
+            tag: available ? (recommendedHere ? 'Recommended' : '') : 'Unavailable',
             selected: state.format === option.format,
-            disabled: hasBuild && !asset,
+            disabled: !available,
             onSelect: () => {
               state.format = option.format;
+              state.repoMode = false;
               renderWizard();
             }
           }));
@@ -511,15 +577,28 @@
         const title = document.getElementById('download-result-title');
         const tags = document.getElementById('download-result-tags');
         const btn = document.getElementById('wizard-download-btn');
+        const foot = document.getElementById('download-result-foot');
         const checksumHost = document.getElementById('download-result-checksum');
+        const toggle = document.getElementById('repo-install-toggle');
+        const repoPanel = document.getElementById('download-repo');
+        const repoLabel = document.getElementById('repo-command-label');
+        const repoStable = document.getElementById('repo-stable-command');
+        const repoBeta = document.getElementById('download-repo-beta');
+        const repoBetaVersion = document.getElementById('download-repo-beta-version');
+        const repoBetaCommand = document.getElementById('repo-beta-command');
         const betaBlock = document.getElementById('download-beta');
         const betaVersion = document.getElementById('download-beta-version');
         const betaBtn = document.getElementById('wizard-beta-btn');
 
+        const repo = REPO_CONFIG[state.format] || null;
+        const repoOnly = state.format === 'flatpak';
+        const repoMode = !!repo && (repoOnly || state.repoMode);
+        const hasBeta = !!betaRelease && betaRelease !== release;
+
         title.textContent = Site.releaseDisplayName(release, releases) || `Napture ${version}`;
 
         if (betaBlock) {
-          if (betaRelease && betaRelease !== release) {
+          if (hasBeta && !repoMode) {
             betaBlock.hidden = false;
             betaVersion.textContent = `v${Site.tagVersion(betaRelease)}`;
 
@@ -556,20 +635,53 @@
           tags.appendChild(chip);
         });
 
-        btn.href = asset ? asset.url : release.html_url;
-        const main = btn.querySelector('.btn-main');
-        const subLabel = btn.querySelector('.btn-sub');
-        if (main) main.textContent = asset ? `Download for ${osLabel(state.os)}` : 'Open release assets';
-        if (subLabel) subLabel.textContent = asset ? asset.name : `v${version} on GitHub`;
-        if (asset) btn.setAttribute('download', asset.name);
-        else btn.removeAttribute('download');
+        if (repoMode) {
+          btn.hidden = true;
+        } else {
+          btn.hidden = false;
+          btn.href = asset ? asset.url : release.html_url;
+          const main = btn.querySelector('.btn-main');
+          const subLabel = btn.querySelector('.btn-sub');
+          if (main) main.textContent = asset ? `Download for ${osLabel(state.os)}` : 'Open release assets';
+          if (subLabel) subLabel.textContent = asset ? asset.name : `v${version} on GitHub`;
+          if (asset) btn.setAttribute('download', asset.name);
+          else btn.removeAttribute('download');
+        }
 
         checksumHost.replaceChildren();
         if (asset && asset.digest) {
           const checksum = Site.createChecksumControl(asset.digest);
           if (checksum) checksumHost.appendChild(checksum);
         }
+        checksumHost.hidden = repoMode;
 
+        if (foot) foot.hidden = repoOnly && repoMode;
+        if (toggle) {
+          if (repo && !repoOnly) {
+            toggle.hidden = false;
+            toggle.textContent = repoMode ? repo.back : repo.toggle;
+          } else {
+            toggle.hidden = true;
+          }
+        }
+
+        if (repoPanel) {
+          if (repoMode && repo) {
+            repoPanel.hidden = false;
+            repoLabel.textContent = repo.label;
+            repoStable.textContent = repo.stable;
+            if (hasBeta) {
+              repoBeta.hidden = false;
+              repoBetaVersion.textContent = `v${Site.tagVersion(betaRelease)}`;
+              repoBetaCommand.textContent = repo.beta;
+            } else {
+              repoBeta.hidden = true;
+            }
+          } else {
+            repoPanel.hidden = true;
+            repoBeta.hidden = true;
+          }
+        }
       }
 
       function renderWizard() {
@@ -614,6 +726,7 @@
       wizard.querySelectorAll('[data-edit]').forEach(button => {
         button.addEventListener('click', () => {
           const key = button.getAttribute('data-edit');
+          state.repoMode = false;
           if (key === 'os') {
             state.os = null;
             state.arch = null;
@@ -628,6 +741,14 @@
           if (stepEls[key]) stepEls[key].scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
       });
+
+      const repoInstallToggle = document.getElementById('repo-install-toggle');
+      if (repoInstallToggle) {
+        repoInstallToggle.addEventListener('click', () => {
+          state.repoMode = !state.repoMode;
+          renderDownloadResult();
+        });
+      }
 
       if (showAllBtn && allSection) {
         showAllBtn.addEventListener('click', () => {
@@ -674,6 +795,7 @@
         const platforms = ['win', 'mac', 'linux'].filter(hasPlatform);
         const detected = Site.detectOS();
         state.os = platforms.indexOf(detected) !== -1 ? detected : platforms[0];
+        deviceArch = await detectDeviceArch();
 
         wizard.hidden = false;
         renderWizard();

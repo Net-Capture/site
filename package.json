@@ -1,0 +1,13 @@
+{
+  "name": "napture-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Napture website (napture.xyz): a plain dependency-free Node server for the landing, downloads, releases and legal pages.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js"
+  }
+}
