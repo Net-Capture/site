@@ -191,7 +191,6 @@
                   </div>
                   <pre class="repo-command repo-beta-command"><code id="repo-beta-command"></code></pre>
                 </div>
-                <p class="repo-command-label" id="repo-package-link" hidden><a href="https://pacman.napture.xyz/#downloads" target="_blank" rel="noopener">Download the individual .pkg.tar.zst file from pacman.napture.xyz</a></p>
               </div>
               <div class="download-beta" id="download-beta" hidden>
                 <div class="download-beta-info">
@@ -624,7 +623,6 @@ sudo pacman -S napture`
         const repoBeta = document.getElementById('download-repo-beta');
         const repoBetaVersion = document.getElementById('download-repo-beta-version');
         const repoBetaCommand = document.getElementById('repo-beta-command');
-        const repoPackageLink = document.getElementById('repo-package-link');
         const betaBlock = document.getElementById('download-beta');
         const betaVersion = document.getElementById('download-beta-version');
         const betaBtn = document.getElementById('wizard-beta-btn');
@@ -716,11 +714,9 @@ sudo pacman -S napture`
             } else {
               repoBeta.hidden = true;
             }
-            if (repoPackageLink) repoPackageLink.hidden = state.format !== 'pacman';
           } else {
             repoPanel.hidden = true;
             repoBeta.hidden = true;
-            if (repoPackageLink) repoPackageLink.hidden = true;
           }
         }
       }
