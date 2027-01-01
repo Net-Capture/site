@@ -34,7 +34,7 @@
     'tar.gz': { label: 'Compressed Tarball (.tar.gz)', advanced: true, order: 13 },
     flatpak: { label: 'Flatpak (.flatpak)', advanced: true, order: 14 },
     snap: { label: 'Snap (.snap)', advanced: true, order: 15 },
-    pacman: { label: 'Arch Package (.pacman)', advanced: true, order: 16 }
+    pacman: { label: 'Arch / Manjaro / SteamOS (.pkg.tar.zst)', advanced: true, order: 16 }
   };
 
   // napture-<version>-<arch>-<os>[-portable].<ext>
@@ -165,6 +165,7 @@
   // Linux browsers rarely expose the distribution. Only match explicit names.
   function detectLinuxFormat() {
     const environment = `${navigator.userAgent || ''} ${navigator.platform || ''} ${navigator.oscpu || ''}`.toLowerCase();
+    if (/\b(arch linux|arch|manjaro|steamos|steam os|endeavouros|endeavour os|garuda|cachyos)\b/.test(environment)) return 'pacman';
     if (/\b(fedora|rhel|red hat|redhat|centos|rocky|almalinux)\b/.test(environment)) return 'rpm';
     if (/\b(ubuntu|debian|linux mint|mint|pop!_os|pop_os|elementary|zorin|kali)\b/.test(environment)) return 'deb';
     return null;
@@ -175,6 +176,7 @@
     if (os === 'mac') return ['dmg', 'zip'];
 
     const linuxFormat = detectLinuxFormat();
+    if (linuxFormat === 'pacman') return ['pacman', 'appimage', 'deb', 'rpm', 'tar.gz'];
     if (linuxFormat === 'rpm') return ['rpm', 'appimage', 'deb', 'tar.gz'];
     if (linuxFormat === 'deb') return ['deb', 'appimage', 'rpm', 'tar.gz'];
     return ['appimage', 'deb', 'rpm', 'tar.gz'];

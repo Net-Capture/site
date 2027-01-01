@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Download Napture — Lightweight Browser for All Platforms</title>
 
-  <meta name="description" content="Download Napture, a free open-source lightweight browser, for Linux, Windows and macOS. AppImage, .deb, .rpm, installer and .dmg builds.">
+  <meta name="description" content="Download Napture, a free open-source lightweight browser, for Linux, Windows and macOS. AppImage, .deb, .rpm, pacman, installer and .dmg builds.">
   <meta name="keywords" content="download Napture, Napture browser download, lightweight browser, lightweight browser for all platforms, open source web browser, browser for Linux, browser for Windows, browser for macOS, AppImage browser, deb browser">
   <meta name="author" content="Nebuff, Asumi Hoshino">
   <meta name="robots" content="index, follow, max-image-preview:large">
@@ -191,6 +191,7 @@
                   </div>
                   <pre class="repo-command repo-beta-command"><code id="repo-beta-command"></code></pre>
                 </div>
+                <p class="repo-command-label" id="repo-package-link" hidden><a href="https://pacman.napture.xyz/#downloads" target="_blank" rel="noopener">Download the individual .pkg.tar.zst file from pacman.napture.xyz</a></p>
               </div>
               <div class="download-beta" id="download-beta" hidden>
                 <div class="download-beta-info">
@@ -226,7 +227,7 @@
           <article class="platform-card">
             <span class="platform-kicker">Linux</span>
             <h3 class="platform-heading">Linux installers</h3>
-            <p class="platform-copy">AppImage for any distribution, plus .deb for Debian/Ubuntu and .rpm for Fedora/RHEL. x86-64 and ARM64 builds are available.</p>
+            <p class="platform-copy">AppImage for any distribution, plus .deb for Debian/Ubuntu, .rpm for Fedora/RHEL, and pacman packages for Arch, Manjaro and SteamOS. x86-64 and ARM64 builds are available.</p>
           </article>
           <article class="platform-card">
             <span class="platform-kicker">Windows</span>
@@ -352,6 +353,7 @@
           { format: 'appimage', label: 'AppImage', hint: 'A single file that runs on any distro.' },
           { format: 'deb', label: 'Debian / Ubuntu (.deb)', hint: 'Install with apt-based package managers.' },
           { format: 'rpm', label: 'Fedora / RHEL (.rpm)', hint: 'Install on RPM-based distributions.' },
+          { format: 'pacman', label: 'Arch / Manjaro / SteamOS (pacman)', hint: 'Install from the Napture pacman repository.' },
           { format: 'flatpak', label: 'Flatpak', hint: 'Install from the Napture Flatpak repository.' },
           { format: 'tar.gz', label: 'Tarball (.tar.gz)', hint: 'Unpack and run it manually.' }
         ]
@@ -374,7 +376,7 @@
         'tar.gz': 'Tarball (.tar.gz)',
         flatpak: 'Flatpak',
         snap: 'Snap',
-        pacman: 'Arch package'
+        pacman: 'Arch / Manjaro / SteamOS (pacman)'
       };
 
       const REPO_CONFIG = {
@@ -393,6 +395,40 @@
           back: 'Download .rpm file instead',
           stable: 'sudo curl -fsSL https://dnf.napture.xyz/RPM-GPG-KEY-napture -o /etc/pki/rpm-gpg/RPM-GPG-KEY-napture\nsudo curl -fsSL https://dnf.napture.xyz/napture.repo -o /etc/yum.repos.d/napture.repo\nsudo dnf install napture',
           beta: 'sudo curl -fsSL https://dnf.napture.xyz/RPM-GPG-KEY-napture -o /etc/pki/rpm-gpg/RPM-GPG-KEY-napture\nsudo curl -fsSL https://dnf.napture.xyz/napture.repo -o /etc/yum.repos.d/napture.repo\nsudo sed -i \'s|/repo/stable/|/repo/beta/|\' /etc/yum.repos.d/napture.repo\nsudo dnf install napture'
+        },
+        pacman: {
+          manager: 'pacman',
+          label: 'Install from the pacman repository',
+          stable: `sudo pacman-key --init
+sudo install -d -m 755 /etc/pacman.d
+sudo curl -fsSL https://pacman.napture.xyz/napture.gpg -o /etc/pacman.d/napture.gpg
+sudo pacman-key --add /etc/pacman.d/napture.gpg
+sudo pacman-key --lsign-key A1E7E08068055751C3C9A7D8C472B9A96F1D28D8
+sudo sed -i '/^# BEGIN NAPTURE REPOSITORY/,/^# END NAPTURE REPOSITORY/d' /etc/pacman.conf
+sudo tee -a /etc/pacman.conf >/dev/null <<'EOF'
+# BEGIN NAPTURE REPOSITORY
+[napture]
+SigLevel = Required DatabaseOptional
+Server = https://pacman.napture.xyz/repo/stable/$arch
+# END NAPTURE REPOSITORY
+EOF
+sudo pacman -Sy
+sudo pacman -S napture`,
+          beta: `sudo pacman-key --init
+sudo install -d -m 755 /etc/pacman.d
+sudo curl -fsSL https://pacman.napture.xyz/napture.gpg -o /etc/pacman.d/napture.gpg
+sudo pacman-key --add /etc/pacman.d/napture.gpg
+sudo pacman-key --lsign-key A1E7E08068055751C3C9A7D8C472B9A96F1D28D8
+sudo sed -i '/^# BEGIN NAPTURE REPOSITORY/,/^# END NAPTURE REPOSITORY/d' /etc/pacman.conf
+sudo tee -a /etc/pacman.conf >/dev/null <<'EOF'
+# BEGIN NAPTURE REPOSITORY
+[napture]
+SigLevel = Required DatabaseOptional
+Server = https://pacman.napture.xyz/repo/beta/$arch
+# END NAPTURE REPOSITORY
+EOF
+sudo pacman -Sy
+sudo pacman -S napture`
         },
         flatpak: {
           manager: 'Flatpak',
@@ -442,7 +478,7 @@
       }
 
       function optionAvailable(os, arch, format) {
-        if (format === 'flatpak') return os === 'linux' && hasPlatform('linux');
+        if (format === 'flatpak' || format === 'pacman') return os === 'linux' && hasPlatform('linux');
         return !!findAsset(os, arch, format);
       }
 
@@ -588,12 +624,13 @@
         const repoBeta = document.getElementById('download-repo-beta');
         const repoBetaVersion = document.getElementById('download-repo-beta-version');
         const repoBetaCommand = document.getElementById('repo-beta-command');
+        const repoPackageLink = document.getElementById('repo-package-link');
         const betaBlock = document.getElementById('download-beta');
         const betaVersion = document.getElementById('download-beta-version');
         const betaBtn = document.getElementById('wizard-beta-btn');
 
         const repo = REPO_CONFIG[state.format] || null;
-        const repoOnly = state.format === 'flatpak';
+        const repoOnly = state.format === 'flatpak' || state.format === 'pacman';
         const repoMode = !!repo && (repoOnly || state.repoMode);
         const hasBeta = !!betaRelease && betaRelease !== release;
 
@@ -679,9 +716,11 @@
             } else {
               repoBeta.hidden = true;
             }
+            if (repoPackageLink) repoPackageLink.hidden = state.format !== 'pacman';
           } else {
             repoPanel.hidden = true;
             repoBeta.hidden = true;
+            if (repoPackageLink) repoPackageLink.hidden = true;
           }
         }
       }
