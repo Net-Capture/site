@@ -61,11 +61,11 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
   <!-- Google AdSense: inert until the visitor accepts ads; consent.js turns it on. -->
-  <script src="consent.js" defer></script>
+  <script src="consent.js?v=20270101" defer></script>
   <script type="text/plain" data-consent="ads" src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7125180059018575"
      crossorigin="anonymous"></script>
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=20270101">
 </head>
 <body>
 
@@ -280,7 +280,7 @@
     </div>
   </footer>
 
-  <script src="site.js"></script>
+  <script src="site.js?v=20270101"></script>
   <script>
     document.addEventListener('DOMContentLoaded', async () => {
       const Site = window.NaptureSite;
@@ -421,7 +421,7 @@
         } catch (error) {
           // The browser did not expose an architecture hint.
         }
-        return Site.detectArchConfident();
+        return typeof Site.detectArchConfident === 'function' ? Site.detectArchConfident() : null;
       }
 
       function findAsset(os, arch, format) {
@@ -449,7 +449,9 @@
       function recommendedFormat(os) {
         if (os === 'win') return 'setup';
         if (os === 'mac') return 'dmg';
-        if (os === 'linux') return Site.detectLinuxFormat();
+        if (os === 'linux') {
+          return typeof Site.detectLinuxFormat === 'function' ? Site.detectLinuxFormat() : null;
+        }
         return null;
       }
 
