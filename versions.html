@@ -183,6 +183,7 @@
               </div>
               <div class="download-repo" id="download-repo" hidden>
                 <p class="repo-command-label" id="repo-command-label"></p>
+                <p class="repo-command-label">Napture checks its dependencies when it starts. If a dependency is missing, Napture tells you which one and will not start.</p>
                 <pre class="repo-command"><code id="repo-stable-command"></code></pre>
                 <div class="download-beta repo-beta" id="download-repo-beta" hidden>
                   <div class="download-beta-info">
@@ -384,56 +385,28 @@
           label: 'Install from the APT repository',
           toggle: 'Install with APT repo instead',
           back: 'Download .deb file instead',
-          stable: 'curl -fsSL https://apt.napture.xyz/napture-archive-keyring.gpg | sudo tee /usr/share/keyrings/napture-archive-keyring.gpg >/dev/null\necho "deb [signed-by=/usr/share/keyrings/napture-archive-keyring.gpg] https://apt.napture.xyz/repo stable main" | sudo tee /etc/apt/sources.list.d/napture.list\nsudo apt update\nsudo apt install napture',
-          beta: 'curl -fsSL https://apt.napture.xyz/napture-archive-keyring.gpg | sudo tee /usr/share/keyrings/napture-archive-keyring.gpg >/dev/null\necho "deb [signed-by=/usr/share/keyrings/napture-archive-keyring.gpg] https://apt.napture.xyz/repo beta main" | sudo tee /etc/apt/sources.list.d/napture.list\nsudo apt update\nsudo apt install napture'
+          stable: 'sudo apt install -y curl gnupg && sudo curl -fsSL https://apt.napture.xyz/napture-archive-keyring.gpg -o /usr/share/keyrings/napture-archive-keyring.gpg && echo "deb [signed-by=/usr/share/keyrings/napture-archive-keyring.gpg] https://apt.napture.xyz/repo stable main" | sudo tee /etc/apt/sources.list.d/napture.list >/dev/null && sudo apt update && sudo apt install napture',
+          beta: 'sudo apt install -y curl gnupg && sudo curl -fsSL https://apt.napture.xyz/napture-archive-keyring.gpg -o /usr/share/keyrings/napture-archive-keyring.gpg && echo "deb [signed-by=/usr/share/keyrings/napture-archive-keyring.gpg] https://apt.napture.xyz/repo beta main" | sudo tee /etc/apt/sources.list.d/napture.list >/dev/null && sudo apt update && sudo apt install napture'
         },
         rpm: {
           manager: 'DNF',
           label: 'Install from the DNF repository',
           toggle: 'Install with DNF repo instead',
           back: 'Download .rpm file instead',
-          stable: 'sudo curl -fsSL https://dnf.napture.xyz/RPM-GPG-KEY-napture -o /etc/pki/rpm-gpg/RPM-GPG-KEY-napture\nsudo curl -fsSL https://dnf.napture.xyz/napture.repo -o /etc/yum.repos.d/napture.repo\nsudo dnf install napture',
-          beta: 'sudo curl -fsSL https://dnf.napture.xyz/RPM-GPG-KEY-napture -o /etc/pki/rpm-gpg/RPM-GPG-KEY-napture\nsudo curl -fsSL https://dnf.napture.xyz/napture.repo -o /etc/yum.repos.d/napture.repo\nsudo sed -i \'s|/repo/stable/|/repo/beta/|\' /etc/yum.repos.d/napture.repo\nsudo dnf install napture'
+          stable: 'sudo dnf install -y curl && sudo curl -fsSL https://dnf.napture.xyz/RPM-GPG-KEY-napture -o /etc/pki/rpm-gpg/RPM-GPG-KEY-napture && sudo curl -fsSL https://dnf.napture.xyz/napture.repo -o /etc/yum.repos.d/napture.repo && sudo dnf install napture',
+          beta: 'sudo dnf install -y curl && sudo curl -fsSL https://dnf.napture.xyz/RPM-GPG-KEY-napture -o /etc/pki/rpm-gpg/RPM-GPG-KEY-napture && sudo curl -fsSL https://dnf.napture.xyz/napture.repo -o /etc/yum.repos.d/napture.repo && sudo sed -i \'s|/repo/stable/|/repo/beta/|\' /etc/yum.repos.d/napture.repo && sudo dnf install napture'
         },
         pacman: {
           manager: 'pacman',
           label: 'Install from the pacman repository',
-          stable: `sudo pacman-key --init
-sudo install -d -m 755 /etc/pacman.d
-sudo curl -fsSL https://pacman.napture.xyz/napture.gpg -o /etc/pacman.d/napture.gpg
-sudo pacman-key --add /etc/pacman.d/napture.gpg
-sudo pacman-key --lsign-key A1E7E08068055751C3C9A7D8C472B9A96F1D28D8
-sudo sed -i '/^# BEGIN NAPTURE REPOSITORY/,/^# END NAPTURE REPOSITORY/d' /etc/pacman.conf
-sudo tee -a /etc/pacman.conf >/dev/null <<'EOF'
-# BEGIN NAPTURE REPOSITORY
-[napture]
-SigLevel = Required DatabaseOptional
-Server = https://pacman.napture.xyz/repo/stable/$arch
-# END NAPTURE REPOSITORY
-EOF
-sudo pacman -Sy
-sudo pacman -S napture`,
-          beta: `sudo pacman-key --init
-sudo install -d -m 755 /etc/pacman.d
-sudo curl -fsSL https://pacman.napture.xyz/napture.gpg -o /etc/pacman.d/napture.gpg
-sudo pacman-key --add /etc/pacman.d/napture.gpg
-sudo pacman-key --lsign-key A1E7E08068055751C3C9A7D8C472B9A96F1D28D8
-sudo sed -i '/^# BEGIN NAPTURE REPOSITORY/,/^# END NAPTURE REPOSITORY/d' /etc/pacman.conf
-sudo tee -a /etc/pacman.conf >/dev/null <<'EOF'
-# BEGIN NAPTURE REPOSITORY
-[napture]
-SigLevel = Required DatabaseOptional
-Server = https://pacman.napture.xyz/repo/beta/$arch
-# END NAPTURE REPOSITORY
-EOF
-sudo pacman -Sy
-sudo pacman -S napture`
+          stable: `sudo pacman -S --needed --noconfirm curl gnupg && sudo pacman-key --init && sudo install -d -m 755 /etc/pacman.d && sudo curl -fsSL https://pacman.napture.xyz/napture.gpg -o /etc/pacman.d/napture.gpg && sudo pacman-key --add /etc/pacman.d/napture.gpg && sudo pacman-key --lsign-key A1E7E08068055751C3C9A7D8C472B9A96F1D28D8 && sudo sed -i '/^# BEGIN NAPTURE REPOSITORY/,/^# END NAPTURE REPOSITORY/d' /etc/pacman.conf && printf '%s\\n' '# BEGIN NAPTURE REPOSITORY' '[napture]' 'SigLevel = Required DatabaseOptional' 'Server = https://pacman.napture.xyz/repo/stable/$arch' '# END NAPTURE REPOSITORY' | sudo tee -a /etc/pacman.conf >/dev/null && sudo pacman -Sy && sudo pacman -S napture`,
+          beta: `sudo pacman -S --needed --noconfirm curl gnupg && sudo pacman-key --init && sudo install -d -m 755 /etc/pacman.d && sudo curl -fsSL https://pacman.napture.xyz/napture.gpg -o /etc/pacman.d/napture.gpg && sudo pacman-key --add /etc/pacman.d/napture.gpg && sudo pacman-key --lsign-key A1E7E08068055751C3C9A7D8C472B9A96F1D28D8 && sudo sed -i '/^# BEGIN NAPTURE REPOSITORY/,/^# END NAPTURE REPOSITORY/d' /etc/pacman.conf && printf '%s\\n' '# BEGIN NAPTURE REPOSITORY' '[napture]' 'SigLevel = Required DatabaseOptional' 'Server = https://pacman.napture.xyz/repo/beta/$arch' '# END NAPTURE REPOSITORY' | sudo tee -a /etc/pacman.conf >/dev/null && sudo pacman -Sy && sudo pacman -S napture`
         },
         flatpak: {
           manager: 'Flatpak',
           label: 'Install from the Flatpak repository',
-          stable: 'flatpak remote-add --if-not-exists napture https://flatpak.napture.xyz/napture.flatpakrepo\nflatpak install napture xyz.napture.Napture',
-          beta: 'flatpak remote-add --if-not-exists napture https://flatpak.napture.xyz/napture.flatpakrepo\nflatpak uninstall xyz.napture.Napture//stable\nflatpak install napture xyz.napture.Napture//beta'
+          stable: 'if command -v apt >/dev/null 2>&1; then sudo apt install -y flatpak; elif command -v dnf >/dev/null 2>&1; then sudo dnf install -y flatpak; elif command -v pacman >/dev/null 2>&1; then sudo pacman -S --needed --noconfirm flatpak; else echo "Install Flatpak with your package manager first." >&2; false; fi && flatpak remote-add --if-not-exists napture https://flatpak.napture.xyz/napture.flatpakrepo && flatpak install napture xyz.napture.Napture',
+          beta: 'if command -v apt >/dev/null 2>&1; then sudo apt install -y flatpak; elif command -v dnf >/dev/null 2>&1; then sudo dnf install -y flatpak; elif command -v pacman >/dev/null 2>&1; then sudo pacman -S --needed --noconfirm flatpak; else echo "Install Flatpak with your package manager first." >&2; false; fi && flatpak remote-add --if-not-exists napture https://flatpak.napture.xyz/napture.flatpakrepo && flatpak uninstall xyz.napture.Napture//stable && flatpak install napture xyz.napture.Napture//beta'
         }
       };
 
